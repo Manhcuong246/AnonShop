@@ -1,4 +1,6 @@
 import '../styles/globals.css'
+import Providers from './providers'
+import LayoutChrome from '../components/LayoutChrome'
 
 export const metadata = {
   title: 'Anon - eCommerce Website',
@@ -17,8 +19,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>
-        {children}
+      <body suppressHydrationWarning={true}>
+        <Providers>
+          <LayoutChrome>{children}</LayoutChrome>
+        </Providers>
         <script
           type="module"
           src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"

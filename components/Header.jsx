@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { useCart } from '../context/CartContext'
 
 export default function Header({
   mobileNavOpen,
@@ -9,6 +11,7 @@ export default function Header({
   onOpenSidebar,
 }) {
   const [activeAccordion, setActiveAccordion] = useState(null)
+  const { count, setCartOpen } = useCart()
 
   const toggleAccordion = (index) => {
     setActiveAccordion((prev) => (prev === index ? null : index))
@@ -66,14 +69,14 @@ export default function Header({
       {/* Header Main */}
       <div className="header-main">
         <div className="container">
-          <a href="#" className="header-logo">
+          <Link href="/" className="header-logo">
             <img
               src="/assets/images/logo/logo.svg"
               alt="Anon's logo"
               width="120"
               height="36"
             />
-          </a>
+          </Link>
 
           <div className="header-search-container">
             <input
@@ -97,9 +100,12 @@ export default function Header({
               <span className="count">0</span>
             </button>
 
-            <button className="action-btn">
+            <button
+              className="action-btn"
+              onClick={() => setCartOpen(true)}
+            >
               <ion-icon name="bag-handle-outline"></ion-icon>
-              <span className="count">0</span>
+              <span className="count">{count}</span>
             </button>
           </div>
         </div>
@@ -110,7 +116,7 @@ export default function Header({
         <div className="container">
           <ul className="desktop-menu-category-list">
             <li className="menu-category">
-              <a href="#" className="menu-title">Home</a>
+              <Link href="/" className="menu-title">Home</Link>
             </li>
 
             <li className="menu-category">
@@ -236,7 +242,11 @@ export default function Header({
             </li>
 
             <li className="menu-category">
-              <a href="#" className="menu-title">Blog</a>
+              <Link href="/products" className="menu-title">Products</Link>
+            </li>
+
+            <li className="menu-category">
+              <Link href="/blog" className="menu-title">Blog</Link>
             </li>
 
             <li className="menu-category">
@@ -252,14 +262,14 @@ export default function Header({
           <ion-icon name="menu-outline"></ion-icon>
         </button>
 
-        <button className="action-btn">
+        <button className="action-btn" onClick={() => setCartOpen(true)}>
           <ion-icon name="bag-handle-outline"></ion-icon>
-          <span className="count">0</span>
+          <span className="count">{count}</span>
         </button>
 
-        <button className="action-btn">
+        <Link href="/" className="action-btn">
           <ion-icon name="home-outline"></ion-icon>
-        </button>
+        </Link>
 
         <button className="action-btn">
           <ion-icon name="heart-outline"></ion-icon>
@@ -282,7 +292,7 @@ export default function Header({
 
         <ul className="mobile-menu-category-list">
           <li className="menu-category">
-            <a href="#" className="menu-title">Home</a>
+            <Link href="/" className="menu-title">Home</Link>
           </li>
 
           {/* Men's */}
@@ -366,7 +376,11 @@ export default function Header({
           </li>
 
           <li className="menu-category">
-            <a href="#" className="menu-title">Blog</a>
+            <Link href="/products" className="menu-title">Products</Link>
+          </li>
+
+          <li className="menu-category">
+            <Link href="/blog" className="menu-title">Blog</Link>
           </li>
 
           <li className="menu-category">

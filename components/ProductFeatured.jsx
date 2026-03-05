@@ -1,3 +1,5 @@
+import { Star } from 'lucide-react'
+
 const featuredProducts = [
   {
     img: '/assets/images/products/shampoo.jpg',
@@ -27,7 +29,7 @@ function StarRating({ count }) {
   return (
     <div className="showcase-rating">
       {[1, 2, 3, 4, 5].map((i) => (
-        <ion-icon key={i} name={i <= count ? 'star' : 'star-outline'}></ion-icon>
+        <Star key={i} size={16} className={i <= count ? 'fill-current' : ''} />
       ))}
     </div>
   )

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { Star, Heart, ShoppingCart } from 'lucide-react'
 import { products } from '../data/products'
 import { useCart } from '../context/CartContext'
 
@@ -10,7 +11,7 @@ function StarIcons({ count }) {
   return (
     <div className="showcase-rating">
       {[1, 2, 3, 4, 5].map((i) => (
-        <ion-icon key={i} name={i <= count ? 'star' : 'star-outline'}></ion-icon>
+        <Star key={i} size={16} className={i <= count ? 'fill-current' : ''} />
       ))}
     </div>
   )
@@ -49,22 +50,20 @@ export default function ProductGrid() {
 
               <div className="showcase-actions">
                 <button
+                  type="button"
                   className="btn-action"
-                  onClick={() => toggleWishlist(product)}
+                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist(product); }}
+                  aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
                 >
-                  <ion-icon name={isInWishlist(product.id) ? 'heart' : 'heart-outline'}></ion-icon>
-                </button>
-                <Link href={`/product/${product.id}`} className="btn-action">
-                  <ion-icon name="eye-outline"></ion-icon>
-                </Link>
-                <button className="btn-action">
-                  <ion-icon name="repeat-outline"></ion-icon>
+                  <Heart size={18} className={isInWishlist(product.id) ? 'fill-current' : ''} />
                 </button>
                 <button
+                  type="button"
                   className="btn-action"
-                  onClick={() => addToCart(product)}
+                  onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
+                  aria-label="Add to cart"
                 >
-                  <ion-icon name="bag-add-outline"></ion-icon>
+                  <ShoppingCart size={18} />
                 </button>
               </div>
             </div>

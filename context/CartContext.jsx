@@ -7,7 +7,6 @@ const CartContext = createContext(null)
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState([])
-  const [cartOpen, setCartOpen] = useState(false)
   const [wishlist, setWishlist] = useState([])
 
   const addToCart = useCallback((product) => {
@@ -22,7 +21,6 @@ export function CartProvider({ children }) {
       }
       return [...prev, { ...product, quantity: 1 }]
     })
-    setCartOpen(true)
     toast.success('Added to cart')
   }, [])
 
@@ -64,8 +62,6 @@ export function CartProvider({ children }) {
     <CartContext.Provider
       value={{
         cart,
-        cartOpen,
-        setCartOpen,
         addToCart,
         removeFromCart,
         updateQuantity,

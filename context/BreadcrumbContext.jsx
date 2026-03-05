@@ -9,6 +9,9 @@ function pathnameToDefaultItems(pathname) {
   if (!pathname || pathname === '/') return [{ label: 'Home' }]
   if (pathname === '/products') return [{ label: 'Home', href: '/' }, { label: 'Products' }]
   if (pathname === '/blog') return [{ label: 'Home', href: '/' }, { label: 'Blog' }]
+  if (pathname === '/cart') return [{ label: 'Home', href: '/' }, { label: 'Cart' }]
+  if (pathname === '/wishlist') return [{ label: 'Home', href: '/' }, { label: 'Wishlist' }]
+  if (pathname.startsWith('/payment/')) return [{ label: 'Home', href: '/' }, { label: 'Payment result' }]
   if (pathname.startsWith('/product/')) return [{ label: 'Home', href: '/' }, { label: 'Product' }]
   return [{ label: 'Home', href: '/' }]
 }

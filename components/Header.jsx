@@ -1,17 +1,68 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
+import {
+  Search,
+  User,
+  Heart,
+  ShoppingBag,
+  Menu,
+  Home,
+  X,
+  Plus,
+  Minus,
+  ChevronRight,
+  Facebook,
+  Twitter,
+  Instagram,
+  Linkedin,
+} from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import CartDropdown from './CartDropdown'
+
+const CART_DROPDOWN_HIDE_DELAY = 150
+const REMOVE_ANIMATION_MS = 320
 
 export default function Header({
   mobileNavOpen,
   onOpenMobileNav,
   onCloseMobileNav,
-  onOpenSidebar,
 }) {
   const [activeAccordion, setActiveAccordion] = useState(null)
-  const { count, setCartOpen } = useCart()
+  const [cartDropdownOpen, setCartDropdownOpen] = useState(false)
+  const [exitingCartIds, setExitingCartIds] = useState(new Set())
+  const cartHideTimeoutRef = useRef(null)
+  const { count, wishlist, cart, total, removeFromCart, updateQuantity } = useCart()
+  const wishlistCount = wishlist.length
+
+  const clearCartHideTimeout = () => {
+    if (cartHideTimeoutRef.current) {
+      clearTimeout(cartHideTimeoutRef.current)
+      cartHideTimeoutRef.current = null
+    }
+  }
+
+  const handleCartAreaEnter = () => {
+    clearCartHideTimeout()
+    setCartDropdownOpen(true)
+  }
+
+  const handleCartAreaLeave = () => {
+    cartHideTimeoutRef.current = setTimeout(() => setCartDropdownOpen(false), CART_DROPDOWN_HIDE_DELAY)
+  }
+
+  const handleRemoveFromCartDropdown = (id) => {
+    setExitingCartIds((prev) => new Set(prev).add(id))
+    setTimeout(() => {
+      removeFromCart(id)
+      setExitingCartIds((prev) => {
+        const next = new Set(prev)
+        next.delete(id)
+        return next
+      })
+    }, REMOVE_ANIMATION_MS)
+  }
 
   const toggleAccordion = (index) => {
     setActiveAccordion((prev) => (prev === index ? null : index))
@@ -24,23 +75,23 @@ export default function Header({
         <div className="container">
           <ul className="header-social-container">
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-facebook"></ion-icon>
+              <a href="#" className="social-link" aria-label="Facebook">
+                <Facebook size={20} />
               </a>
             </li>
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-twitter"></ion-icon>
+              <a href="#" className="social-link" aria-label="Twitter">
+                <Twitter size={20} />
               </a>
             </li>
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-instagram"></ion-icon>
+              <a href="#" className="social-link" aria-label="Instagram">
+                <Instagram size={20} />
               </a>
             </li>
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="#" className="social-link" aria-label="LinkedIn">
+                <Linkedin size={20} />
               </a>
             </li>
           </ul>
@@ -85,28 +136,34 @@ export default function Header({
               className="search-field"
               placeholder="Enter your product name..."
             />
-            <button className="search-btn">
-              <ion-icon name="search-outline"></ion-icon>
+            <button className="search-btn" aria-label="Search">
+              <Search size={22} />
             </button>
           </div>
 
           <div className="header-user-actions">
-            <button className="action-btn">
-              <ion-icon name="person-outline"></ion-icon>
-            </button>
+            <Link href="/login" className="action-btn" aria-label="Login or sign up">
+              <User size={22} />
+            </Link>
 
-            <button className="action-btn">
-              <ion-icon name="heart-outline"></ion-icon>
-              <span className="count">0</span>
-            </button>
+            <Link href="/wishlist" className="action-btn">
+              <Heart size={22} className={wishlistCount > 0 ? 'fill-current' : ''} />
+              <span className="count">{wishlistCount}</span>
+            </Link>
 
-            <button
-              className="action-btn"
-              onClick={() => setCartOpen(true)}
-            >
-              <ion-icon name="bag-handle-outline"></ion-icon>
-              <span className="count">{count}</span>
-            </button>
+            <CartDropdown
+              open={cartDropdownOpen}
+              onOpenChange={setCartDropdownOpen}
+              onMouseEnter={handleCartAreaEnter}
+              onMouseLeave={handleCartAreaLeave}
+              cart={cart}
+              total={total}
+              count={count}
+              removeFromCart={removeFromCart}
+              updateQuantity={updateQuantity}
+              exitingCartIds={exitingCartIds}
+              onRemoveItem={handleRemoveFromCartDropdown}
+            />
           </div>
         </div>
       </div>
@@ -258,35 +315,35 @@ export default function Header({
 
       {/* Mobile Bottom Navigation */}
       <div className="mobile-bottom-navigation">
-        <button className="action-btn" onClick={onOpenMobileNav}>
-          <ion-icon name="menu-outline"></ion-icon>
+        <button className="action-btn" onClick={onOpenMobileNav} aria-label="Menu">
+          <Menu size={22} />
         </button>
 
-        <button className="action-btn" onClick={() => setCartOpen(true)}>
-          <ion-icon name="bag-handle-outline"></ion-icon>
+        <Link href="/cart" className="action-btn">
+          <ShoppingBag size={22} />
           <span className="count">{count}</span>
-        </button>
-
-        <Link href="/" className="action-btn">
-          <ion-icon name="home-outline"></ion-icon>
         </Link>
 
-        <button className="action-btn">
-          <ion-icon name="heart-outline"></ion-icon>
-          <span className="count">0</span>
-        </button>
+        <Link href="/" className="action-btn" aria-label="Home">
+          <Home size={22} />
+        </Link>
 
-        <button className="action-btn" onClick={onOpenSidebar}>
-          <ion-icon name="grid-outline"></ion-icon>
-        </button>
+        <Link href="/wishlist" className="action-btn">
+          <Heart size={22} className={wishlistCount > 0 ? 'fill-current' : ''} />
+          <span className="count">{wishlistCount}</span>
+        </Link>
+
+        <Link href="/login" className="action-btn" aria-label="Đăng nhập">
+          <User size={22} />
+        </Link>
       </div>
 
       {/* Mobile Navigation Menu */}
       <nav className={`mobile-navigation-menu has-scrollbar${mobileNavOpen ? ' active' : ''}`}>
         <div className="menu-top">
           <h2 className="menu-title">Menu</h2>
-          <button className="menu-close-btn" onClick={onCloseMobileNav}>
-            <ion-icon name="close-outline"></ion-icon>
+          <button className="menu-close-btn" onClick={onCloseMobileNav} aria-label="Close menu">
+            <X size={24} />
           </button>
         </div>
 
@@ -295,7 +352,6 @@ export default function Header({
             <Link href="/" className="menu-title">Home</Link>
           </li>
 
-          {/* Men's */}
           <li className="menu-category">
             <button
               className={`accordion-menu${activeAccordion === 0 ? ' active' : ''}`}
@@ -303,8 +359,8 @@ export default function Header({
             >
               <p className="menu-title">Men's</p>
               <div>
-                <ion-icon name="add-outline" class="add-icon"></ion-icon>
-                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                <Plus size={18} className="add-icon" />
+                <Minus size={18} className="remove-icon" />
               </div>
             </button>
             <ul className={`submenu-category-list${activeAccordion === 0 ? ' active' : ''}`}>
@@ -315,7 +371,6 @@ export default function Header({
             </ul>
           </li>
 
-          {/* Women's */}
           <li className="menu-category">
             <button
               className={`accordion-menu${activeAccordion === 1 ? ' active' : ''}`}
@@ -323,8 +378,8 @@ export default function Header({
             >
               <p className="menu-title">Women's</p>
               <div>
-                <ion-icon name="add-outline" class="add-icon"></ion-icon>
-                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                <Plus size={18} className="add-icon" />
+                <Minus size={18} className="remove-icon" />
               </div>
             </button>
             <ul className={`submenu-category-list${activeAccordion === 1 ? ' active' : ''}`}>
@@ -335,7 +390,6 @@ export default function Header({
             </ul>
           </li>
 
-          {/* Jewelry */}
           <li className="menu-category">
             <button
               className={`accordion-menu${activeAccordion === 2 ? ' active' : ''}`}
@@ -343,8 +397,8 @@ export default function Header({
             >
               <p className="menu-title">Jewelry</p>
               <div>
-                <ion-icon name="add-outline" class="add-icon"></ion-icon>
-                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                <Plus size={18} className="add-icon" />
+                <Minus size={18} className="remove-icon" />
               </div>
             </button>
             <ul className={`submenu-category-list${activeAccordion === 2 ? ' active' : ''}`}>
@@ -355,7 +409,6 @@ export default function Header({
             </ul>
           </li>
 
-          {/* Perfume */}
           <li className="menu-category">
             <button
               className={`accordion-menu${activeAccordion === 3 ? ' active' : ''}`}
@@ -363,8 +416,8 @@ export default function Header({
             >
               <p className="menu-title">Perfume</p>
               <div>
-                <ion-icon name="add-outline" class="add-icon"></ion-icon>
-                <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                <Plus size={18} className="add-icon" />
+                <Minus size={18} className="remove-icon" />
               </div>
             </button>
             <ul className={`submenu-category-list${activeAccordion === 3 ? ' active' : ''}`}>
@@ -390,14 +443,13 @@ export default function Header({
 
         <div className="menu-bottom">
           <ul className="menu-category-list">
-            {/* Language */}
             <li className="menu-category">
               <button
                 className={`accordion-menu${activeAccordion === 4 ? ' active' : ''}`}
                 onClick={() => toggleAccordion(4)}
               >
                 <p className="menu-title">Language</p>
-                <ion-icon name="caret-back-outline" class="caret-back"></ion-icon>
+                <ChevronRight size={18} className="caret-back" />
               </button>
               <ul className={`submenu-category-list${activeAccordion === 4 ? ' active' : ''}`}>
                 <li className="submenu-category"><a href="#" className="submenu-title">English</a></li>
@@ -406,14 +458,13 @@ export default function Header({
               </ul>
             </li>
 
-            {/* Currency */}
             <li className="menu-category">
               <button
                 className={`accordion-menu${activeAccordion === 5 ? ' active' : ''}`}
                 onClick={() => toggleAccordion(5)}
               >
                 <p className="menu-title">Currency</p>
-                <ion-icon name="caret-back-outline" class="caret-back"></ion-icon>
+                <ChevronRight size={18} className="caret-back" />
               </button>
               <ul className={`submenu-category-list${activeAccordion === 5 ? ' active' : ''}`}>
                 <li className="submenu-category"><a href="#" className="submenu-title">USD $</a></li>
@@ -424,23 +475,23 @@ export default function Header({
 
           <ul className="menu-social-container">
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-facebook"></ion-icon>
+              <a href="#" className="social-link" aria-label="Facebook">
+                <Facebook size={20} />
               </a>
             </li>
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-twitter"></ion-icon>
+              <a href="#" className="social-link" aria-label="Twitter">
+                <Twitter size={20} />
               </a>
             </li>
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-instagram"></ion-icon>
+              <a href="#" className="social-link" aria-label="Instagram">
+                <Instagram size={20} />
               </a>
             </li>
             <li>
-              <a href="#" className="social-link">
-                <ion-icon name="logo-linkedin"></ion-icon>
+              <a href="#" className="social-link" aria-label="LinkedIn">
+                <Linkedin size={20} />
               </a>
             </li>
           </ul>

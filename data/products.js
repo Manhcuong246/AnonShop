@@ -1,5 +1,5 @@
 export const categories = [
-  { value: 'all', label: 'Tất cả' },
+  { value: 'all', label: 'All' },
   { value: 'jacket', label: 'Jacket' },
   { value: 'shirt', label: 'Shirt' },
   { value: 'clothes', label: 'Clothes' },
@@ -412,4 +412,18 @@ export function getRelatedProducts(category, excludeId, limit = 4) {
   return products
     .filter((p) => p.category === category && p.id !== excludeId)
     .slice(0, limit)
+}
+
+/** Gợi ý sản phẩm: cùng category trước, thiếu thì lấy thêm từ category khác */
+export function getSuggestedProducts(excludeId, limit = 8) {
+  const id = Number(excludeId)
+  const rest = products.filter((p) => p.id !== id)
+  if (rest.length === 0) return []
+  const current = products.find((p) => p.id === id)
+  const sameCategory = current
+    ? rest.filter((p) => p.category === current.category)
+    : []
+  const others = rest.filter((p) => !sameCategory.some((s) => s.id === p.id))
+  const combined = [...sameCategory, ...others]
+  return combined.slice(0, limit)
 }

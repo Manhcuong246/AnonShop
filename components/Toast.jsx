@@ -1,10 +1,12 @@
 'use client'
 
+import { X } from 'lucide-react'
+
 export default function Toast({ closed, onClose }) {
   return (
     <div className={`notification-toast${closed ? ' closed' : ''}`}>
-      <button className="toast-close-btn" onClick={onClose}>
-        <ion-icon name="close-outline"></ion-icon>
+      <button className="toast-close-btn" onClick={onClose} aria-label="Close">
+        <X size={20} />
       </button>
 
       <div className="toast-banner">

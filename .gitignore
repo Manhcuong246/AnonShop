@@ -15,7 +15,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Local env files
+# Local env files (keep .env.example for template)
+.env
 .env*.local
 
 # Vercel

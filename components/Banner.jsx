@@ -71,76 +71,28 @@ export default function Banner() {
             ))}
           </div>
 
-          {/* Prev button */}
+          {/* Prev button - chỉ 2 ký tự, không vỏ bọc, z-index thấp */}
           <button
+            type="button"
             onClick={prev}
             aria-label="Previous slide"
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '12px',
-              transform: 'translateY(-50%)',
-              background: 'hsla(0,0%,100%,0.75)',
-              border: 'none',
-              borderRadius: '50%',
-              width: '40px',
-              height: '40px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              zIndex: 10,
-              fontSize: '20px',
-              transition: 'background 0.2s',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = 'hsla(0,0%,100%,1)')}
-            onMouseLeave={(e) => (e.currentTarget.style.background = 'hsla(0,0%,100%,0.75)')}
+            className="slider-nav-btn slider-nav-btn--prev"
           >
-            <ion-icon name="chevron-back-outline"></ion-icon>
+            ‹
           </button>
 
-          {/* Next button */}
+          {/* Next button - chỉ 2 ký tự, không vỏ bọc, z-index thấp */}
           <button
+            type="button"
             onClick={next}
             aria-label="Next slide"
-            style={{
-              position: 'absolute',
-              top: '50%',
-              right: '12px',
-              transform: 'translateY(-50%)',
-              background: 'hsla(0,0%,100%,0.75)',
-              border: 'none',
-              borderRadius: '50%',
-              width: '40px',
-              height: '40px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              zIndex: 10,
-              fontSize: '20px',
-              transition: 'background 0.2s',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = 'hsla(0,0%,100%,1)')}
-            onMouseLeave={(e) => (e.currentTarget.style.background = 'hsla(0,0%,100%,0.75)')}
+            className="slider-nav-btn slider-nav-btn--next"
           >
-            <ion-icon name="chevron-forward-outline"></ion-icon>
+            ›
           </button>
 
           {/* Dot indicators */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '14px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              display: 'flex',
-              gap: '8px',
-              zIndex: 10,
-            }}
-          >
+          <div className="slider-dots">
             {slides.map((_, i) => (
               <button
                 key={i}

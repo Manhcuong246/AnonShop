@@ -1,13 +1,15 @@
 'use client'
 
+import { X } from 'lucide-react'
+
 export default function Modal({ closed, onClose }) {
   return (
     <div className={`modal${closed ? ' closed' : ''}`}>
       <div className="modal-close-overlay" onClick={onClose}></div>
 
       <div className="modal-content">
-        <button className="modal-close-btn" onClick={onClose}>
-          <ion-icon name="close-outline"></ion-icon>
+        <button className="modal-close-btn" onClick={onClose} aria-label="Close">
+          <X size={24} />
         </button>
 
         <div className="newsletter-img">

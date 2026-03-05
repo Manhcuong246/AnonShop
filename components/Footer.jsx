@@ -1,3 +1,5 @@
+import { MapPin, Phone, Mail, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react'
+
 export default function Footer() {
   return (
     <footer>
@@ -114,7 +116,7 @@ export default function Footer() {
 
             <li className="footer-nav-item flex">
               <div className="icon-box">
-                <ion-icon name="location-outline"></ion-icon>
+                <MapPin size={20} />
               </div>
               <address className="content">
                 419 State 414 Rte Beaver Dams, New York(NY), 14812, USA
@@ -123,14 +125,14 @@ export default function Footer() {
 
             <li className="footer-nav-item flex">
               <div className="icon-box">
-                <ion-icon name="call-outline"></ion-icon>
+                <Phone size={20} />
               </div>
               <a href="tel:+6079368058" className="footer-nav-link">(607) 936-8058</a>
             </li>
 
             <li className="footer-nav-item flex">
               <div className="icon-box">
-                <ion-icon name="mail-outline"></ion-icon>
+                <Mail size={20} />
               </div>
               <a href="mailto:example@gmail.com" className="footer-nav-link">example@gmail.com</a>
             </li>
@@ -141,23 +143,23 @@ export default function Footer() {
             <li>
               <ul className="social-link">
                 <li className="footer-nav-item">
-                  <a href="#" className="footer-nav-link">
-                    <ion-icon name="logo-facebook"></ion-icon>
+                  <a href="#" className="footer-nav-link" aria-label="Facebook">
+                    <Facebook size={20} />
                   </a>
                 </li>
                 <li className="footer-nav-item">
-                  <a href="#" className="footer-nav-link">
-                    <ion-icon name="logo-twitter"></ion-icon>
+                  <a href="#" className="footer-nav-link" aria-label="Twitter">
+                    <Twitter size={20} />
                   </a>
                 </li>
                 <li className="footer-nav-item">
-                  <a href="#" className="footer-nav-link">
-                    <ion-icon name="logo-linkedin"></ion-icon>
+                  <a href="#" className="footer-nav-link" aria-label="LinkedIn">
+                    <Linkedin size={20} />
                   </a>
                 </li>
                 <li className="footer-nav-item">
-                  <a href="#" className="footer-nav-link">
-                    <ion-icon name="logo-instagram"></ion-icon>
+                  <a href="#" className="footer-nav-link" aria-label="Instagram">
+                    <Instagram size={20} />
                   </a>
                 </li>
               </ul>

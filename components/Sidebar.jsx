@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Star, StarHalf, X, Plus, Minus } from 'lucide-react'
 
 const sidebarCategories = [
   {
@@ -117,11 +118,11 @@ const bestSellers = [
 function StarRating({ rating }) {
   return (
     <div className="showcase-rating">
-      <ion-icon name={rating >= 1 ? 'star' : 'star-outline'}></ion-icon>
-      <ion-icon name={rating >= 2 ? 'star' : 'star-outline'}></ion-icon>
-      <ion-icon name={rating >= 3 ? 'star' : 'star-outline'}></ion-icon>
-      <ion-icon name={rating >= 4 ? 'star' : (rating >= 3.5 ? 'star-half-outline' : 'star-outline')}></ion-icon>
-      <ion-icon name={rating >= 5 ? 'star' : (rating >= 4.5 ? 'star-half-outline' : 'star-outline')}></ion-icon>
+      <Star size={14} className={rating >= 1 ? 'fill-current' : ''} />
+      <Star size={14} className={rating >= 2 ? 'fill-current' : ''} />
+      <Star size={14} className={rating >= 3 ? 'fill-current' : ''} />
+      {rating >= 4 ? <Star size={14} className="fill-current" /> : rating >= 3.5 ? <StarHalf size={14} className="fill-current" /> : <Star size={14} />}
+      {rating >= 5 ? <Star size={14} className="fill-current" /> : rating >= 4.5 ? <StarHalf size={14} className="fill-current" /> : <Star size={14} />}
     </div>
   )
 }
@@ -138,8 +139,8 @@ export default function Sidebar({ sidebarOpen, onCloseSidebar }) {
       <div className="sidebar-category">
         <div className="sidebar-top">
           <h2 className="sidebar-title">Category</h2>
-          <button className="sidebar-close-btn" onClick={onCloseSidebar}>
-            <ion-icon name="close-outline"></ion-icon>
+          <button className="sidebar-close-btn" onClick={onCloseSidebar} aria-label="Close sidebar">
+            <X size={22} />
           </button>
         </div>
 
@@ -161,8 +162,8 @@ export default function Sidebar({ sidebarOpen, onCloseSidebar }) {
                   <p className="menu-title">{cat.title}</p>
                 </div>
                 <div>
-                  <ion-icon name="add-outline" class="add-icon"></ion-icon>
-                  <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                  <Plus size={18} className="add-icon" />
+                  <Minus size={18} className="remove-icon" />
                 </div>
               </button>
 

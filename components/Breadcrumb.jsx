@@ -10,8 +10,9 @@ export default function Breadcrumb({ items }) {
   const lastIndex = items.length - 1
 
   return (
-    <div className="breadcrumb-container">
-      <nav className="breadcrumb" aria-label="Breadcrumb">
+    <div className="breadcrumb-bar">
+      <div className="breadcrumb-container">
+        <nav className="breadcrumb" aria-label="Breadcrumb">
         {items.map((item, index) => {
           const isLast = index === lastIndex || !item.href
           return (
@@ -25,7 +26,8 @@ export default function Breadcrumb({ items }) {
             </span>
           )
         })}
-      </nav>
+        </nav>
+      </div>
     </div>
   )
 }

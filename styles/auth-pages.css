@@ -1,0 +1,119 @@
+/* Auth pages: box 100% width & 100% height của vùng main */
+.auth-page {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  background: var(--cultured);
+  box-sizing: border-box;
+}
+
+.auth-page .login-modal__container {
+  box-shadow: none;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
+  flex: 1;
+  display: flex;
+}
+
+
+.auth-page .login-modal__close {
+  text-decoration: none;
+  color: inherit;
+}
+
+.auth-page .login-modal__close:hover {
+  color: var(--salmon-pink);
+}
+
+.auth-page .login-form__error {
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  color: #b91c1c;
+  background: hsl(0 85% 96%);
+  border-radius: 8px;
+  border: 1px solid hsl(0 75% 90%);
+}
+
+/* Login page: sign-in form left, overlay right (Hello Friend + Sign Up) */
+.auth-page--login .login-modal__overlay {
+  transform: translateX(0);
+}
+
+.auth-page--login .login-modal__overlay-panel.overlay-left {
+  display: none;
+}
+
+.auth-page--login .login-modal__overlay-panel.overlay-right {
+  display: flex;
+}
+
+/* Register page: overlay left (Welcome Back), form right */
+.auth-page--register .login-modal__overlay {
+  transform: translateX(50%);
+}
+
+.auth-page--register .login-modal__overlay-panel.overlay-right {
+  display: none;
+}
+
+.auth-page--register .login-modal__overlay-panel.overlay-left {
+  display: flex;
+}
+
+.auth-page--register .login-modal__form-wrap {
+  left: 50%;
+}
+
+.auth-page--register .login-modal__overlay-wrap {
+  left: 0;
+}
+
+/* Registration form: more spacing for many fields */
+.auth-page .login-modal__form--register {
+  padding: 0 40px;
+  align-items: stretch;
+}
+
+.auth-page .login-modal__form--register .login-modal__input {
+  margin: 6px 0;
+}
+
+.auth-page .login-modal__form--register .login-modal__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 12px;
+    align-items: flex-start;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+
+  .auth-page--register .login-modal__form-wrap {
+    left: 0;
+  }
+
+  .auth-page--register .login-modal__overlay-wrap {
+    left: 50%;
+  }
+
+  .auth-page .login-modal__form--register .login-modal__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-page .login-modal__form--register {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

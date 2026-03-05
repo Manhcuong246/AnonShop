@@ -1,0 +1,225 @@
+/* Trang login - CSS thuần, dùng biến từ globals */
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .login-page {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.login-page__form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--white);
+}
+@media (min-width: 768px) {
+  .login-page__form-col {
+    padding: 2.5rem;
+  }
+}
+
+.login-page__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--eerie-black);
+  text-decoration: none;
+}
+.login-page__brand:hover {
+  color: var(--salmon-pink);
+}
+.login-page__brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--salmon-pink);
+  color: var(--white);
+}
+
+.login-page__form-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-page__form-inner {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.login-form__header {
+  text-align: center;
+}
+.login-form__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  color: var(--eerie-black);
+}
+.login-form__desc {
+  font-size: var(--fs-7);
+  color: var(--sonic-silver);
+  margin: 0;
+}
+.login-form__error {
+  padding: 10px 12px;
+  font-size: var(--fs-8);
+  color: #b91c1c;
+  background: hsl(0 85% 96%);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid hsl(0 75% 90%);
+}
+
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.login-form__label {
+  font-size: var(--fs-7);
+  font-weight: 500;
+  color: var(--eerie-black);
+}
+.login-form__input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  font-size: var(--fs-7);
+  border: 1px solid var(--cultured);
+  border-radius: var(--border-radius-sm);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.login-form__input:focus {
+  outline: none;
+  border-color: var(--salmon-pink);
+  box-shadow: 0 0 0 2px hsl(353 100% 78% / 0.2);
+}
+
+.login-form__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.login-form__forgot {
+  margin-left: auto;
+  font-size: var(--fs-8);
+  color: var(--salmon-pink);
+  text-decoration: none;
+}
+.login-form__forgot:hover {
+  text-decoration: underline;
+}
+
+.login-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  font-size: var(--fs-8);
+  font-weight: 600;
+  color: var(--white);
+  background: var(--salmon-pink);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.login-form__submit:hover {
+  background: hsl(353, 100%, 72%);
+}
+.login-form__submit:active {
+  transform: scale(0.98);
+}
+
+.login-form__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-8);
+  color: var(--sonic-silver);
+}
+.login-form__divider::before,
+.login-form__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--cultured);
+}
+
+.login-form__outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 0 16px;
+  font-size: var(--fs-8);
+  font-weight: 500;
+  color: var(--eerie-black);
+  background: var(--white);
+  border: 1px solid var(--cultured);
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+.login-form__outline:hover {
+  background: var(--cultured);
+}
+.login-form__outline svg {
+  width: 16px;
+  height: 16px;
+}
+
+.login-form__footer {
+  text-align: center;
+  font-size: var(--fs-8);
+  color: var(--sonic-silver);
+}
+.login-form__footer a,
+.login-form__footer-link {
+  color: var(--salmon-pink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.login-form__footer a:hover,
+.login-form__footer-link:hover {
+  text-decoration: none;
+}
+
+/* Cột hình bên phải */
+.login-page__img-col {
+  display: none;
+  position: relative;
+  background: var(--cultured);
+}
+@media (min-width: 1024px) {
+  .login-page__img-col {
+    display: block;
+  }
+}
+.login-page__img-col img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

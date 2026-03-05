@@ -1,3 +1,5 @@
+import { Ship, Rocket, Phone, Undo2, Ticket } from 'lucide-react'
+
 export default function TestimonialSection() {
   return (
     <div>
@@ -52,7 +54,7 @@ export default function TestimonialSection() {
             <div className="service-container">
               <a href="#" className="service-item">
                 <div className="service-icon">
-                  <ion-icon name="boat-outline"></ion-icon>
+                  <Ship size={28} />
                 </div>
                 <div className="service-content">
                   <h3 className="service-title">Worldwide Delivery</h3>
@@ -62,7 +64,7 @@ export default function TestimonialSection() {
 
               <a href="#" className="service-item">
                 <div className="service-icon">
-                  <ion-icon name="rocket-outline"></ion-icon>
+                  <Rocket size={28} />
                 </div>
                 <div className="service-content">
                   <h3 className="service-title">Next Day delivery</h3>
@@ -72,7 +74,7 @@ export default function TestimonialSection() {
 
               <a href="#" className="service-item">
                 <div className="service-icon">
-                  <ion-icon name="call-outline"></ion-icon>
+                  <Phone size={28} />
                 </div>
                 <div className="service-content">
                   <h3 className="service-title">Best Online Support</h3>
@@ -82,7 +84,7 @@ export default function TestimonialSection() {
 
               <a href="#" className="service-item">
                 <div className="service-icon">
-                  <ion-icon name="arrow-undo-outline"></ion-icon>
+                  <Undo2 size={28} />
                 </div>
                 <div className="service-content">
                   <h3 className="service-title">Return Policy</h3>
@@ -92,7 +94,7 @@ export default function TestimonialSection() {
 
               <a href="#" className="service-item">
                 <div className="service-icon">
-                  <ion-icon name="ticket-outline"></ion-icon>
+                  <Ticket size={28} />
                 </div>
                 <div className="service-content">
                   <h3 className="service-title">30% money back</h3>
